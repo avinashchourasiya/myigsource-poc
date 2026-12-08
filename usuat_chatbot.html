@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>Demo Portal - UAT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2fbfa; color: #0d3b37; }
+
+  /* Top strip - teal */
+  .demo-strip { background: #e0f4f2; border-bottom: 2px solid #00897b; color: #00695c; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 12px; letter-spacing: .2px; }
+
+  header { background: #00695c; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 36px; }
+  header .logo { font-size: 18px; font-weight: 700; }
+  header nav a { color: #fff; text-decoration: none; font-size: 13px; margin-left: 18px; }
+
+  .hero { background: #00897b; color: #fff; text-align: center; padding: 70px 20px; }
+  .hero h1 { font-size: 36px; margin-bottom: 18px; }
+  .hero p { font-size: 14px; max-width: 500px; margin: 0 auto 22px; line-height: 1.4; }
+  .hero button { background: #fff; color: #00695c; font-weight: 700; border: 0; border-radius: 3px; padding: 9px 18px; font-size: 13px; cursor: pointer; }
+
+  .cards { display: flex; gap: 16px; padding: 44px 36px; flex-wrap: wrap; }
+  .card { flex: 1; min-width: 240px; background: #fff; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,137,123,.18); border-top: 4px solid #00897b; padding: 18px; }
+  .card h3 { font-size: 14px; color: #00695c; margin-bottom: 10px; }
+  .card p { font-size: 12px; color: #1f4d48; }
+
+  footer { background: #004d40; color: #fff; text-align: center; font-size: 12px; padding: 22px 12px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<div class="demo-strip">DEMO WEBSITE - Salesforce Chatbot Testing Only (UAT)</div>
+
+<header>
+  <div class="logo">Demo Portal</div>
+  <nav>
+    <a href="#">Home</a><a href="#">Services</a><a href="#">Resources</a><a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Demo Portal</h1>
+  <p>This is a fictional website created for Salesforce chatbot and embedded messaging testing in the UAT environment.</p>
+  <button>Get Started</button>
+</section>
+
+<section class="cards">
+  <div class="card"><h3>Resources</h3><p>Browse sample resources and demo content.</p></div>
+  <div class="card"><h3>Community</h3><p>Connect with sample users and explore community features.</p></div>
+  <div class="card"><h3>Support</h3><p>Use the chatbot to test support and service scenarios.</p></div>
+</section>
+
+<footer>
+  &copy; 2026 Demo Portal<br>
+  All content on this website is fictional and intended for demonstration purposes only.
+</footer>
+
+<!-- =====================================================================
+     PASTE THE UAT EMBEDDED SERVICE CODE SNIPPET BELOW THIS LINE
+     Setup > Embedded Service Deployments > MyIgSource Web Chat Bot Piper
+     > Code Snippet > Install Code Snippet > Copy
+     Do NOT use the Dev or UsTest snippet. Org ID, site URL and scrt2URL are different in UAT.
+     ===================================================================== -->
+
+
+     <script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00DhG000000126D',
+				'TK_MyIgSource_WebChatBot_Piper',
+				'https://takedapatientservices--usuat.sandbox.my.site.com/ESWTKMyIgSource1796737256099',
+				{
+					scrt2URL: 'https://takedapatientservices--usuat.sandbox.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://takedapatientservices--usuat.sandbox.my.site.com/ESWTKMyIgSource1796737256099/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+
+
+<!-- ===================== END OF CODE SNIPPET ===================== -->
+
+</body>
+</html>
